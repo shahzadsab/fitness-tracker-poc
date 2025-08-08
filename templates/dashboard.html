@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dashboard</title>
+</head>
+
+<body>
+    <h1>Your Fitness Dashboard</h1>
+    <a href="/">Home</a> | <a href="/fetch_data">Fetch Latest Data</a> | <a href="/analyze">Analyze & Visualize</a>
+
+    {% if plot_url %}
+    <h2>Steps Over Time</h2>
+    <img src="{{ url_for('static', filename=plot_url) }}" alt="Steps Chart">
+    {% endif %}
+
+    {% if data %}
+    <h2>Recent Activity</h2>
+    <table border="1">
+        <tr>
+            <th>Date</th>
+            <th>Steps</th>
+            <th>Calories</th>
+            <th>Distance</th>
+            <th>Active Minutes</th>
+        </tr>
+        {% for row in data %}
+        <tr>
+            <td>{{ row.date }}</td>
+            <td>{{ row.steps }}</td>
+            <td>{{ row.calories }}</td>
+            <td>{{ "%.2f"|format(row.distance) }}</td>
+            <td>{{ row.active_minutes }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+</body>
+
+</html>

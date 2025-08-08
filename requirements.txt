@@ -1,0 +1,8 @@
+flask
+requests
+pandas
+seaborn
+matplotlib
+sqlalchemy
+flask_sqlalchemy
+python-dotenv
